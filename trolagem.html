@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senttinell - Ferramenta Especial</title>
+    <style>
+        body { 
+            background: #0d1117; 
+            color: white; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0;
+            text-align: center;
+        }
+        .container {
+            background: #161b22;
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px solid #e67e22;
+            box-shadow: 0 0 20px rgba(230, 126, 34, 0.2);
+        }
+        button {
+            background: #e67e22;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover { background: #d35400; transform: scale(1.05); }
+        .emoji { font-size: 5rem; margin-bottom: 20px; }
+        .texto-troll { color: #ff4d4d; font-size: 1.5rem; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="app">
+        </div>
+
+    <script>
+        const app = document.getElementById('app');
+
+        // Verifica se a pessoa já clicou antes (se foi trolada)
+        if (localStorage.getItem('foiTrolado') === 'true') {
+            // Se já clicou, mostra a zoeira
+            app.innerHTML = `
+                <div class="emoji">🤣🫵</div>
+                <p class="texto-troll">VOCÊ FOI TROLADO KKKKKKK!</p>
+                <p>A Senttinell Corps te pegou!</p>
+                <button onclick="resetar()">Tentar de novo?</button>
+            `;
+            // Remove o marcador para a próxima vez ser normal (opcional)
+            localStorage.removeItem('foiTrolado');
+        } else {
+            // Se for a primeira vez, mostra o botão "normal"
+            app.innerHTML = `
+                <h2>Senttinell - Analisador de Amizade</h2>
+                <p>Clique abaixo para descobrir algo sobre seu amigo:</p>
+                <button onclick="trolar()">ZOAR SEU AMIGO</button>
+            `;
+        }
+
+        function trolar() {
+            // Salva na memória que ele clicou
+            localStorage.setItem('foiTrolado', 'true');
+            // Recarrega a página
+            location.reload();
+        }
+
+        function resetar() {
+            location.reload();
+        }
+    </script>
+</body>
+</html>
